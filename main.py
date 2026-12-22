@@ -38,7 +38,7 @@ async def procesar_pdf(file: UploadFile = File(...)):
         "svg_animado (codigo svg completo de 220x90px con animaciones suaves  acordes a la escena). "
         f"Texto: {texto[:3500]}"
     )
-  chat = cliente_ia.chat.completions.create(
+    chat = cliente_ia.chat.completions.create(
       model="llama-3.3-70b-versatile",
       messages=[{"role": "user", "content": prompt}],
       response_format={"type": "json_object"}
