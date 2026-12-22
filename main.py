@@ -44,11 +44,10 @@ async def procesar_pdf(file: UploadFile = File(...)):
       response_format={"type": "json_object"}
     )
     datos_ia = json.loads(chat.choices[0].message.content)
-    escenas = datos_ia.get("escenas", [])
+       escenas = datos_ia.get("escenas", [])
 
-  for esc in escenas:
-        esc["imagen_ia"] = generar_imagen_ia(esc.get("prompt_imagen", "colorful educational
-illustration"))
+    for esc in escenas:
+        esc["imagen_ia"] = generar_imagen_ia(esc.get("prompt_imagen", "colorful educational illustration"))
 
     doc_nlp = nlp(texto[:15000])
     verbos = sorted(list({        
